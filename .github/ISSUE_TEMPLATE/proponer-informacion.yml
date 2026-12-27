@@ -1,0 +1,77 @@
+name: "Proponer información"
+description: "Propón un dato o una fuente para cerrar un hueco declarado de Libero. La propuesta es un candidato sujeto a revisión humana con evidencia documental."
+title: "[Hueco] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Aviso importante**
+
+        - Esta propuesta es un **candidato**: no se publica automáticamente en la web ni entra en los datos canónicos sin revisión humana con evidencia documental.
+        - **No pegues HTML ni reproduzcas páginas completas de la fuente**: incluye solo la URL y una cita breve.
+        - No incluyas datos personales ni credenciales.
+        - La revisión y la consolidación son auditadas y requieren aprobación humana (AGENTS §4 y §9).
+  - type: input
+    id: competicion_id
+    attributes:
+      label: "ID de competición"
+      description: "Id permanente de la competición (libero:competition:...), tal como aparece en el enlace."
+      placeholder: "libero:competition:..."
+    validations:
+      required: true
+  - type: input
+    id: competicion
+    attributes:
+      label: "Competición"
+      description: "Nombre de la competición."
+  - type: input
+    id: temporada
+    attributes:
+      label: "Temporada"
+      description: "Temporada del hueco, si aplica (por ejemplo 1948 o 1999/00)."
+  - type: input
+    id: edition_id
+    attributes:
+      label: "ID de edición"
+      description: "Id permanente de la edición, si el hueco es de una edición concreta."
+      placeholder: "libero:competition-edition:..."
+  - type: textarea
+    id: hueco
+    attributes:
+      label: "Hueco (motivo y fuente)"
+      description: "Motivo del hueco y fuente donde se buscó (se pre-rellena desde la web)."
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: "Propuesta"
+      description: "Dato o corrección propuesta, con el hecho estructurado (campeón, temporada, notas, etc.). No pegues HTML de la fuente."
+    validations:
+      required: true
+  - type: input
+    id: fuente_url
+    attributes:
+      label: "URL de la fuente"
+      description: "Enlace directo a la página o documento que respalda el dato."
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: cita
+    attributes:
+      label: "Cita breve"
+      description: "Cita textual breve (solo lo necesario) que respalda la propuesta; no reproduzcas la página completa."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmaciones
+    attributes:
+      label: "Confirmaciones"
+      options:
+        - label: "No incluyo HTML ni reproduzco páginas completas de la fuente: solo URL y cita breve."
+          required: true
+        - label: "Entiendo que esta propuesta es un candidato, que no se publica automáticamente y que requiere revisión humana con evidencia documental."
+          required: true
+    validations:
+      required: true
